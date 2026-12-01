@@ -1,0 +1,6 @@
+# מנועי חיפוש ומנועי AI מוזמנים לסרוק את האתר
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://danhanadlan.co.il/sitemap.xml

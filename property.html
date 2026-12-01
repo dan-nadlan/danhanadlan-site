@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>נכס | DAN NADLAN</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="detail">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="DAN NADLAN, לעמוד הבית"><img src="images/logo-icon.svg" alt=""><span dir="ltr">DAN NADLAN</span></a>
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="index.html">בית</a>
+      <a href="properties.html">נכסים</a>
+      <a href="index.html#services">שירותים</a>
+      <a href="index.html#about">אודות</a>
+      <a href="index.html#contact">צור קשר</a>
+    </nav>
+    <div class="top-acts"><a class="btn ghost" data-phone href="index.html#contact"></a><a class="btn gold" data-whatsapp="היי דן, הגעתי מהאתר" href="index.html#contact">וואטסאפ</a></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p style="margin:0 0 18px"><a href="properties.html" style="color:var(--accent);font-weight:600">→ חזרה לכל הנכסים</a></p>
+    <div id="prop"><p class="empty">טוען את הנכס…</p></div>
+    <form class="inq js-form" id="inquiry-form" name="property-inquiry" method="POST" data-netlify="true" netlify-honeypot="company" hidden>
+      <input type="hidden" name="form-name" value="property-inquiry">
+      <input type="hidden" name="property" value="">
+      <p hidden><label>לא למלא <input name="company"></label></p>
+      <h3>השארת פנייה</h3>
+      <label for="i-name">שם מלא<input id="i-name" name="name" required autocomplete="name"></label>
+      <label for="i-phone">טלפון<input id="i-phone" name="phone" type="tel" required autocomplete="tel"></label>
+      <label for="i-email">אימייל<input id="i-email" name="email" type="email" autocomplete="email"></label>
+      <label for="i-msg">הודעה<textarea id="i-msg" name="message" placeholder="מתי נוח לכם לראות את הנכס, שאלות…"></textarea></label>
+      <label class="check" for="i-ok"><input id="i-ok" name="consent" type="checkbox" required> <span>קראתי את <a href="privacy.html">מדיניות הפרטיות</a> ואני מסכים/ה שיחזרו אליי</span></label>
+      <button class="btn gold" type="submit">שליחת פנייה</button>
+      <p class="note" role="status"></p>
+    </form>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><strong dir="ltr" style="color:#CFA752;letter-spacing:.12em">DAN NADLAN</strong> · דן נדל״ן, תיווך נכסים</div>
+    <div><a data-phone href="#"></a> · <a data-email href="#"></a></div>
+    <div><a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a> · © <span data-year></span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

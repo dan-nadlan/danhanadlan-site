@@ -23,17 +23,16 @@ for (const p of props) {
   const url = `${SITE}/p/${p.id}.html`;
   const sold = SOLD.includes(p.status);
   const what = [p.type, p.deal ? 'ל' + p.deal : '', p.city ? 'ב' + p.city : ''].filter(Boolean).join(' ');
+  if (!p.description) p.description = '';
   const title = `${p.title}${what ? ' | ' + what : ''} | DAN NADLAN`;
   const desc = (p.description || what || p.title).replace(/\s+/g, ' ').slice(0, 155);
   const ld = {
     '@context': 'https://schema.org', '@type': 'RealEstateListing', name: p.title, description: p.description || desc, url,
     image: (p.images && p.images.length ? p.images : [null]).map(abs),
     provider: {'@type': 'RealEstateAgent', name: 'דן נדל״ן', url: SITE + '/'},
-    about: {'@type': 'Place', address: {'@type': 'PostalAddress', addressLocality: p.city || '', addressCountry: 'IL'}}
+    about: {'@type': 'Place', address: {'@type': 'PostalAddress', streetAddress: p.address || undefined, addressLocality: p.city || '', addressCountry: 'IL'}}
   };
   if (p.area_sqm) ld.about.floorSize = {'@type': 'QuantitativeValue', value: Number(p.area_sqm), unitCode: 'MTK'};
-  const num = Number(String(p.price || '').replace(/[^\d.]/g, ''));
-  if (num) ld.offers = {'@type': 'Offer', price: num, priceCurrency: 'ILS', availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock'};
   const head = `<base href="/">
 <link rel="canonical" href="${url}">
 ${sold ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type" content="website">
@@ -46,7 +45,9 @@ ${sold ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 `;
-  const facts = [['סוג עסקה', p.deal], ['סוג נכס', p.type], ['עיר', p.city], ['שטח', p.area_sqm ? p.area_sqm + ' מ״ר' : ''], ['קומה', p.floor], ['מחיר', p.price || 'מחיר לפי פנייה']]
+  const a = Number(p.area_sqm), land = ['מגרש', 'קרקע'].includes(p.type);
+  const area = !a ? '' : land && a >= 1000 ? (a / 1000).toLocaleString('he-IL', {maximumFractionDigits: 1}) + ' דונם' : a.toLocaleString('he-IL') + ' מ״ר';
+  const facts = [['סוג עסקה', p.deal], ['סוג נכס', p.type], ['מיקום', [p.city, p.address].filter(Boolean).join(', ')], ['שטח', area], ['קומה', p.floor]]
     .filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join('');
   const body = `<h1>${esc(p.title)}</h1><dl class="facts">${facts}</dl><p style="white-space:pre-line">${esc(p.description)}</p>`;
   let html = tpl
@@ -58,7 +59,7 @@ ${sold ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/properties.html', '/accessibility.html', '/privacy.html']
+const urls = ['/', '/properties.html', '/property-management.html', '/accessibility.html', '/privacy.html']
   .concat(props.filter(p => !SOLD.includes(p.status)).map(p => `/p/${p.id}.html`));
 fs.writeFileSync(path.join(root, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

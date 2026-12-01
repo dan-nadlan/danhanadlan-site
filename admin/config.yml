@@ -24,10 +24,10 @@ collections:
               - {label: "מזהה קצר באנגלית", name: "id", widget: "string", required: false, hint: "אותיות באנגלית, ספרות ומקפים בלבד, למשל office-rishon-1. אפשר להשאיר ריק."}
               - {label: "סוג עסקה", name: "deal", widget: "select", options: ["השכרה", "מכירה"]}
               # רשימה ראשונית של סוגי נכסים: נעדכן אותה לפי מה שדן עובד איתו
-              - {label: "סוג נכס", name: "type", widget: "select", options: ["משרד", "חנות", "מסחר", "מחסן", "תעשייה ולוגיסטיקה", "נכס מניב", "קרקע", "דירה", "בית פרטי"]}
+              - {label: "סוג נכס", name: "type", widget: "select", options: ["תעשייה", "מגרש", "קרקע", "מחסן", "חנות", "משרד", "נכס מניב", "בית מגורים"]}
               - {label: "עיר", name: "city", widget: "string", default: "ראשון לציון"}
-              - {label: "שטח במ״ר", name: "area_sqm", widget: "number", required: false}
-              - {label: "מחיר", name: "price", widget: "string", required: false, hint: "למשל: 12,000 ₪ לחודש. ריק = מחיר לפי פנייה"}
+              - {label: "רחוב או אזור", name: "address", widget: "string", required: false, hint: "למשל: רחוב משה שרת, או אזור התעשייה"}
+              - {label: "שטח במ״ר", name: "area_sqm", widget: "number", required: false, hint: "תמיד במ״ר. במגרשים וקרקעות מעל 1,000 מ״ר האתר יציג בדונמים (16,000 = 16 דונם)"}
               - {label: "קומה", name: "floor", widget: "string", required: false}
               - {label: "סטטוס", name: "status", widget: "select", options: ["זמין", "הושכר", "נמכר"], default: "זמין"}
               - {label: "להציג בעמוד הבית", name: "featured", widget: "boolean", default: false}
